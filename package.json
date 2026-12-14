@@ -1,0 +1,15 @@
+{
+  "name": "chrome-devtools-meetup-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Статическая Reveal.js-презентация для frontend-митапа",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "check": "node --check presentation/app.js && node --check server.mjs"
+  },
+  "dependencies": {
+    "reveal.js": "5.2.1"
+  }
+}

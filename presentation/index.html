@@ -18,338 +18,589 @@
         <section>
           <div class="centered">
             <div class="title-mark">&lt;/&gt;</div>
-            <p class="eyebrow">Потеряйко Саша. К6</p>
-            <h1>Chrome DevTools:<br /><span class="accent">полезные фишки</span></h1>
-            <p class="subtitle">Интересные фичи при отладке, которые могли остаться без внимания</p>
+            <p class="eyebrow">Потеряйко Саша. К6/К4</p>
+            <h1>Browser DevTools:<br /><span class="accent">полезные фишки</span></h1>
+            <p class="subtitle">Интересные фичи при отладке, <br> которые могли остаться без внимания</p>
             <div class="tags">
               <span class="tag">Elements</span>
+              <span class="tag">Console</span>
               <span class="tag">Network</span>
-              <span class="tag">Rendering</span>
+              <span class="tag">Sources</span>
+              <span class="tag">Application</span>
               <span class="tag">Performance</span>
+              <span class="tag">Memory</span>
+              <span class="tag">Command Menu</span>
             </div>
           </div>
-          <aside class="notes">≈ 30 секунд. Начинаем не с обзора панелей, а с функций, которые можно начать применять уже сегодня. Почти всё показываем живьём.</aside>
         </section>
 
         <section>
-          <p class="eyebrow">Маршрут доклада</p>
-          <h2>Не обзор панелей — набор находок</h2>
-          <div class="grid grid-3">
-            <div class="card"><span class="card-number">01 / РЕДАКТОРЫ</span><h3>Правим визуально</h3><p>Цвет, шрифт, тени, easing и Changes.</p></div>
-            <div class="card"><span class="card-number">02 / CONSOLE</span><h3>Дебажим иначе</h3><p>designMode, conditional breakpoint и Live Expressions.</p></div>
-            <div class="card"><span class="card-number">03 / NETWORK</span><h3>Экспериментируем</h3><p>Повторный fetch, блокировки и Shift-hover.</p></div>
-            <div class="card"><span class="card-number">04 / CSS</span><h3>Измеряем покрытие</h3><p>Code Coverage и CSS Overview.</p></div>
-            <div class="card"><span class="card-number">05 / RENDERING</span><h3>Видим невидимое</h3><p>Repaint, анимации, FPS и исчезающие popover.</p></div>
-            <div class="card"><span class="card-number">06 / ОКРУЖЕНИЕ</span><h3>Меняем условия</h3><p>Геопозиция, зрение и калибровка CPU.</p></div>
-          </div>
-          <div class="callout">Большинство демонстраций занимает от 30 до 90 секунд.</div>
-          <aside class="notes">≈ 30 секунд. Предупреждаем, что Layers и Selector Stats останутся в appendix, чтобы основной темп не пострадал.</aside>
+          <p class="eyebrow">Browser DevTools</p>
+          <h2>Зачем этот доклад?</h2>
+          <ul class="about-list">
+            <li><b>Ознакомление</b>. Существуют интересные фичи о которых мало кто знает.</li>
+            <li><b>Недостаток ИИ</b>. Иногда легче обратиться к тулзам, чем ходить в DevTools MCP.</li>
+            <li><b>Больше инструментов — больше возможностей</b>. Чем лучше знаешь инструменты диагностики, тем выше шанс найти и устранить проблему.</li>
+            <li><b>Понимание браузера</b>. Возможность разобраться, что действительно происходит с приложением на стороне браузера.</li>
+          </ul>
         </section>
 
         <section>
-          <p class="eyebrow">01 · Быстрые редакторы</p>
-          <h2>Shift по цвету — и HEX становится необязательным</h2>
-          <div class="two-col">
-            <div>
-              <div class="path">Elements → Styles → Shift + Color Preview</div>
-              <p>DevTools меняет представление значения или открывает выбор цветового пространства — зависит от текущего интерфейса.</p>
-              <div class="callout warning">При переходе HD → non-HD значения могут быть обрезаны по gamut.</div>
-            </div>
-            <div class="card">
-              <h3>Заодно — шрифт</h3>
-              <div class="color-line"><span class="swatch"></span><code>#da0916</code></div>
-              <div class="color-line"><span class="swatch"></span><code>rgb(218 9 22)</code></div>
-              <div class="color-line"><span class="swatch"></span><code>oklch(…)</code></div>
-              <p class="small muted">В Styles также меняем font-family, size, weight и line-height прямо на элементе.</p>
-            </div>
-          </div>
-          <aside class="notes">≈ 1:15. Показываем Shift+click на Color Preview и несколько представлений. Шрифт не выделяем отдельно: меняем два свойства в том же блоке. Для пользовательского интерфейса заранее проверить поведение Shift+click.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">01 · Быстрые редакторы</p>
-          <h2>CSS можно менять без ручного подбора цифр</h2>
-          <div class="grid grid-3">
-            <div class="card"><h3>Shadow Editor</h3><p>Offsets, blur и spread для <code>box-shadow</code> и <code>text-shadow</code> — мышью.</p></div>
-            <div class="card"><h3>Easing Editor</h3><p>Кривая анимации и готовые presets с мгновенным preview.</p></div>
-            <div class="card"><h3>Changes</h3><p>Diff всех CSS-правок, сделанных внутри DevTools, и кнопка Copy.</p></div>
-          </div>
-          <div class="flow">
-            <div class="flow-item">Изменили CSS</div><div class="flow-arrow">→</div>
-            <div class="flow-item">More tools → Changes</div><div class="flow-arrow">→</div>
-            <div class="flow-item">Copy</div>
-          </div>
-          <div class="callout warning">Changes исчезает после перезагрузки страницы или DevTools.</div>
-          <aside class="notes">≈ 1:15. Выбираем Shadow Editor или Easing Editor, не растягиваем оба. Затем показываем Changes как способ перенести живые правки в исходники.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">02 · Console</p>
-          <h2>Редактируем страницу как документ</h2>
-          <div class="two-col">
-            <div>
-              <pre><code>document.designMode = 'on'</code></pre>
-              <p>После этого текст можно менять прямо на странице — без поиска узла в Elements.</p>
-              <pre><code>document.designMode = 'off'</code></pre>
-            </div>
-            <div>
-              <div class="card"><h3>Когда полезно</h3><p>Проверить длинный текст, переносы, другой контент или текст ошибки за несколько секунд.</p></div>
-              <div class="callout warning">Изменения временные: reload вернёт исходное состояние, а приложение может перезаписать DOM.</div>
-            </div>
-          </div>
-          <aside class="notes">≈ 1:00. Это DOM API через Console, а не отдельная кнопка DevTools. Включаем, меняем заголовок на странице, затем обязательно выключаем.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">01 · Быстрые редакторы</p>
-          <h2>Скриншот ровно того, что нужно</h2>
-          <div class="grid grid-2">
-            <div class="card">
-              <span class="card-number">01 / NODE</span>
-              <h3>Только элемент</h3>
-              <p class="path">Elements → right-click node → Capture node screenshot</p>
-              <p class="small muted">Подходит для карточки, кнопки или целого компонента.</p>
-            </div>
-            <div class="card">
-              <span class="card-number">02 / FULL PAGE</span>
-              <h3>Вся страница</h3>
-              <p class="path">Command Menu → Capture full size screenshot</p>
-              <p class="small muted">Не только видимая часть viewport.</p>
-            </div>
-          </div>
-          <div class="callout">Есть и скриншот отдельной области страницы. Файлы сохраняются в Downloads.</div>
-          <aside class="notes">≈ 45 секунд. Выбираем нетривиальный компонент, чтобы node screenshot был понятен. Затем отдельно показываем полную страницу.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">02 · Console и Sources</p>
-          <h2>Две находки для отладки без лишних действий</h2>
-          <div class="grid grid-2">
-            <div class="card">
-              <span class="card-number">01 / BREAKPOINT</span>
-              <h3>Останов только по условию</h3>
-              <p class="path">Sources → right-click line → Add conditional breakpoint</p>
-              <p><code>index === 499</code></p>
-              <p class="small muted">Не проходим 500 итераций вручную.</p>
-            </div>
-            <div class="card">
-              <span class="card-number">02 / LIVE</span>
-              <h3>Значение обновляется само</h3>
-              <p class="path">Console → Create Live Expression</p>
-              <p><code>document.activeElement</code></p>
-              <p class="small muted">Результат обновляется каждые 250 мс.</p>
-            </div>
-          </div>
-          <div class="callout">Live Expressions подходит и для коллекций, scroll position и других наблюдаемых значений.</div>
-          <aside class="notes">≈ 1:30. Сначала останавливаемся только на нужной итерации. Затем закрепляем document.activeElement и перемещаем фокус клавишей Tab. Logpoint можно упомянуть, но не показывать.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">03 · Network</p>
-          <h2>Повторяем fetch с изменениями</h2>
-          <div class="path">Network → request → Edit and resend as fetch</div>
-          <div class="flow">
-            <div class="flow-item">Исходный запрос</div><div class="flow-arrow">→</div>
-            <div class="flow-item">fetch() в Console</div><div class="flow-arrow">→</div>
-            <div class="flow-item">Новые параметры</div><div class="flow-arrow">→</div>
-            <div class="flow-item">Enter</div>
-          </div>
-          <div class="grid grid-2">
-            <div class="card"><h3>Не нужно</h3><p>Снова заполнять форму, вручную собирать <code>fetch()</code> или копировать параметры по частям.</p></div>
-            <div class="card"><h3>Получаем</h3><p>Новый запрос из контекста страницы и его ответ в Network.</p></div>
-          </div>
-          <div class="callout warning">Команда доступна для fetchable requests. Не повторяем POST/PUT/DELETE с реальными побочными эффектами.</div>
-          <aside class="notes">≈ 1:00. Используем безопасный GET или тестовый endpoint. Меняем один параметр, отправляем и сравниваем новый запрос с исходным.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">03 · Network</p>
-          <h2>Shift-hover и контролируемая недоступность</h2>
-          <div class="grid grid-2">
-            <div class="card">
-              <span class="card-number">01 / DEPENDENCIES</span>
-              <h3>Shift + hover</h3>
-              <p>Наводим на запрос с зажатым Shift:</p>
+          <p class="eyebrow">Browser DevTools</p>
+          <h2>Список фичей</h2>
+          <div class="agenda">
+            <div class="agenda-group">
+              <h3>Elements</h3>
               <ul>
-                <li><strong>initiators</strong> — зелёные;</li>
-                <li><strong>dependencies</strong> — красные.</li>
+                <li>Свитчер цветовых форматов</li>
+                <li>Редактор шрифта</li>
+                <li>Shadow Editor</li>
+                <li>Easing Editor</li>
+                <li>Скриншот узла</li>
+                <li>Emulate a focused page</li>
               </ul>
             </div>
-            <div class="card">
-              <span class="card-number">02 / RESILIENCE</span>
-              <h3>Request Blocking</h3>
-              <p class="path">Show Request Blocking → Add Pattern → main.css</p>
-              <p class="small muted">Проверяем, как страница живёт без конкретного ресурса.</p>
-            </div>
-          </div>
-          <div class="callout warning">После демонстрации снимаем Enable request blocking.</div>
-          <aside class="notes">≈ 1:15. Shift-hover показываем на хронологически отсортированной таблице. Для Blocking используем безобидный ресурс и сразу возвращаем его после reload.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">04 · CSS и JavaScript</p>
-          <h2>Coverage: сколько кода реально использовано?</h2>
-          <div class="two-col">
-            <div class="steps">
-              <div class="step">Открываем <strong>More tools → Coverage</strong>.</div>
-              <div class="step">Нажимаем <strong>Reload</strong> и взаимодействуем со страницей.</div>
-              <div class="step">Останавливаем запись: смотрим Total Bytes и Unused Bytes.</div>
-              <div class="step">Открываем ресурс — изучаем построчную разбивку в Sources.</div>
-            </div>
-            <div>
-              <div class="card"><h3>Что показывает отчёт</h3><p>CSS и JavaScript ресурсы, использованные и неиспользованные байты, визуализацию доли покрытия.</p></div>
-              <div class="callout warning"><strong>Unused в этом сценарии</strong> ≠ код можно безопасно удалить навсегда.</div>
-            </div>
-          </div>
-          <aside class="notes">≈ 2:00. Подчёркиваем, что выбираем Per function или Per block до записи. Код может понадобиться в другом состоянии страницы, route или после действия пользователя.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">04 · CSS</p>
-          <h2>CSS Overview: рентген стилей страницы</h2>
-          <div class="path">More tools → CSS Overview → Capture overview</div>
-          <div class="grid grid-3">
-            <div class="card"><h3>Colors</h3><p>Цвета и низкий контраст, с переходом к конкретным элементам.</p></div>
-            <div class="card"><h3>Font info</h3><p>Семейства, размеры, вес и line-height по occurrences.</p></div>
-            <div class="card"><h3>Unused declarations</h3><p>Декларации, которые не оказывают эффекта, сгруппированные по причинам.</p></div>
-          </div>
-          <div class="callout">Клик по occurrence подсвечивает элемент или открывает его в Elements. Ещё есть Overview summary и Media queries.</div>
-          <div class="callout warning">На официальной странице функция обозначена как Preview. Это снимок текущего состояния, не всего приложения разом.</div>
-          <aside class="notes">≈ 1:45. Capture overview → выбираем один оттенок → раскрываем occurrences → переходим в Elements. Unused declarations не сравниваем напрямую с Coverage: это разные виды анализа.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">05 · Rendering</p>
-          <h2>Видим repaint и частоту кадров</h2>
-          <div class="grid grid-2">
-            <div class="card">
-              <span class="card-number">01 / PAINT</span>
-              <h3>Paint flashing</h3>
-              <p><strong>Rendering → Paint flashing</strong></p>
-              <p>Области repaint подсвечиваются зелёным прямо на странице.</p>
-            </div>
-            <div class="card">
-              <span class="card-number">02 / FRAMES</span>
-              <h3>Frame rendering stats</h3>
-              <p><strong>Rendering → Frame rendering stats</strong></p>
-              <p>Оценка FPS, успешные/partial/dropped frames, GPU raster и GPU memory.</p>
-            </div>
-          </div>
-          <div class="callout warning">Repaint — не автоматический дефект, а повод исследовать дальше. FPS — оценка в реальном времени.</div>
-          <aside class="notes">≈ 1:15. Включаем Paint flashing, вызываем неожиданно большой repaint. Затем включаем Frame rendering stats и повторяем анимацию.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">05 · Rendering</p>
-          <h2>Анимацию можно рассматривать покадрово</h2>
-          <div class="two-col">
-            <div>
-              <div class="path">More tools → Animations</div>
+            <div class="agenda-group">
+              <h3>Console</h3>
               <ul>
-                <li>Замедляем группу анимаций.</li>
-                <li>Передвигаем playhead и делаем replay.</li>
-                <li>Меняем duration, delay и keyframe offsets.</li>
+                <li>designMode</li>
+                <li>Live Expressions</li>
+                <li>monitorEvents</li>
               </ul>
             </div>
-            <div class="timeline" aria-label="Схема временной шкалы анимации">
-              <div class="animation-line"><span>0%</span><div></div><span>100%</span></div>
-              <div class="playhead"></div>
-              <p class="small muted">Timeline → pause → scrub → replay</p>
+            <div class="agenda-group">
+              <h3>Network</h3>
+              <ul>
+                <li>Edit and resend as fetch</li>
+                <li>Shift + hover</li>
+                <li>Request Blocking</li>
+              </ul>
+            </div>
+            <div class="agenda-group">
+              <h3>Sources</h3>
+              <ul>
+                <li>Conditional breakpoint</li>
+                <li>Snippets</li>
+              </ul>
+            </div>
+            <div class="agenda-group">
+              <h3>Application</h3>
+              <p class="agenda-empty">—</p>
+            </div>
+            <div class="agenda-group">
+              <h3>Performance</h3>
+              <ul>
+                <li>CSS Selector Stats</li>
+                <li>Калибровка CPU</li>
+              </ul>
+            </div>
+            <div class="agenda-group">
+              <h3>Memory</h3>
+              <p class="agenda-empty">—</p>
+            </div>
+            <div class="agenda-group span-2">
+              <h3>Command Menu</h3>
+              <ul class="cols-2">
+                <li>Скриншот всей страницы</li>
+                <li>Changes</li>
+                <li>CSS Overview</li>
+                <li>Animations</li>
+                <li>Coverage</li>
+                <li>Paint flashing</li>
+                <li>Frame rendering stats</li>
+                <li>Эмуляция зрения</li>
+                <li>Disable AVIF / WebP</li>
+                <li>Геопозиция</li>
+                <li>Layers</li>
+              </ul>
             </div>
           </div>
-          <div class="callout warning">CSS animations, transitions, Web Animations и View Transitions поддерживаются. <code>requestAnimationFrame</code> — нет.</div>
-          <aside class="notes">≈ 1:15. Панель открываем до запуска эффекта. Захватываем, замедляем, останавливаем на нужном кадре и немного меняем duration. Правки применяются как inline styles.</aside>
         </section>
 
         <section>
-          <p class="eyebrow">05 · Rendering</p>
-          <h2>Не даём popover исчезнуть</h2>
-          <div class="compare">
-            <div class="card"><h3>Проблема</h3><p>Открыли dropdown или tooltip → перешли в DevTools → элемент закрылся.</p></div>
-            <div class="card"><h3>Решение</h3><p>Включили <strong>Emulate a focused page</strong> — элемент остаётся доступным для инспекции.</p></div>
-          </div>
-          <div class="path">Elements → :hov → Emulate a focused page</div>
-          <p class="small muted">Та же опция есть на панели Rendering.</p>
-          <div class="callout warning">В этом режиме <code>document.visibilityState = 'visible'</code>, а событие <code>visibilitychange</code> не срабатывает.</div>
-          <aside class="notes">≈ 1:00. Готовим dropdown, который действительно закрывается при потере фокуса. Включаем опцию и спокойно исследуем стили. Не путать с :focus pseudo-class.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">06 · Окружение</p>
-          <h2>Меняем геопозицию без VPN</h2>
-          <div class="path">Command Menu → Show Sensors → Geolocation</div>
-          <div class="grid grid-3">
-            <div class="card"><h3>Город</h3><p>Выбираем готовую позицию, например Tokyo.</p></div>
-            <div class="card"><h3>Custom location</h3><p>Задаём собственные latitude и longitude.</p></div>
-            <div class="card"><h3>Location unavailable</h3><p>Проверяем обработку отсутствия геопозиции и fallback.</p></div>
-          </div>
-          <div class="callout warning">Location unavailable не следует автоматически называть Permission Denied.</div>
-          <aside class="notes">≈ 1:00. Используем страницу, которая уже имеет разрешение на геолокацию. Показываем координаты/региональный контент и затем отсутствие позиции.</aside>
-        </section>
-
-        <section>
-          <p class="eyebrow">06 · Окружение</p>
-          <h2>Проверяем интерфейс другим зрением</h2>
-          <div class="two-col">
-            <div>
-              <div class="path">Rendering → Emulate vision deficiencies</div>
-              <p>Переключаем <strong>Deuteranopia</strong>, затем <strong>Achromatopsia</strong>: остаются ли статусы и действия различимыми?</p>
+          <p class="eyebrow">Elements</p>
+          <h2>Свитчер цветовых форматов</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Возможность менять представления значения цвета — HEX, rgb, hsl, oklch и другие — прямо в панели Styles. Никакие конвертеры не нужны</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → Styles → Shift + клик по цветовому превью</div>
             </div>
-            <div class="card vision-demo">
-              <span class="vision-item error">Ошибка</span>
-              <span class="vision-item success">Успех</span>
-              <span class="vision-item warning">Внимание</span>
-              <p class="small muted">Если смысл держится только на красном и зелёном, эмуляция это быстро покажет.</p>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">Inspector → Rules → Shift + клик по цветовому превью</div>
             </div>
           </div>
-          <div class="callout">Есть также Blurred vision, Reduced contrast, Protanopia и Tritanopia. Это диагностика, а не accessibility-сертификат.</div>
-          <aside class="notes">≈ 1:00. Показываем интерфейс, где у статусов есть не только цвет, но и текст/иконка. После проверки возвращаем No emulation.</aside>
         </section>
 
         <section>
-          <p class="eyebrow">06 · Окружение</p>
-          <h2>Калибруем throttling под свой компьютер</h2>
-          <div class="two-col">
-            <div class="steps">
-              <div class="step">Открываем <strong>Settings → Throttling</strong>.</div>
-              <div class="step">Нажимаем <strong>Calibrate → Continue</strong> и ждём около пяти секунд.</div>
-              <div class="step">Получаем пресеты low-tier и mid-tier mobile.</div>
-              <div class="step">Выбираем пресет в <strong>Performance → CPU</strong> и повторяем сценарий.</div>
+          <p class="eyebrow">Elements</p>
+          <h2>Редактор шрифта</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">font-family, размер, вес и межстрочный интервал меняются прямо на элементе, без правки текста правил.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → Styles → клик по значению font-family, font-size, weight или line-height</div>
             </div>
-            <div>
-              <div class="card"><h3>Зачем калибровать</h3><p>Одинаковые 4× на разных компьютерах — разные условия. Здесь коэффициент рассчитывается для текущей машины.</p></div>
-              <div class="callout warning">Калибровка перезагружает страницу. Это не эмуляция мобильных GPU, памяти и нагрева.</div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
             </div>
           </div>
-          <aside class="notes">≈ 1:45. Функция доступна с Chrome 134. Запускаем калибровку, показываем коэффициенты и один и тот же сценарий с mid-tier mobile. Основной вывод — более осмысленные lab-измерения.</aside>
         </section>
 
         <section>
-          <p class="eyebrow">Appendix · если останется время</p>
-          <h2>Ещё четыре сильные темы</h2>
-          <div class="grid grid-2">
-            <div class="card"><h3>Layers</h3><p>3D document layers и Compositing Reasons.</p><p class="small muted">Не полная карта всех stacking contexts.</p></div>
-            <div class="card"><h3>CSS Selector Stats</h3><p>Elapsed, Match Attempts и slow-path non-matches для Recalculate Style.</p><p class="small muted">Включается до Performance-записи и добавляет overhead.</p></div>
-            <div class="card"><h3>Disable AVIF / WebP</h3><p>Проверка fallback-изображений через Rendering.</p><p class="small muted">Опции автоматически отключают image caching.</p></div>
-            <div class="card"><h3>Snippets + monitorEvents</h3><p>Сохраняем диагностические скрипты и следим за событиями элемента без правки исходников.</p><p class="small muted">Console Utilities работают только внутри DevTools Console.</p></div>
+          <p class="eyebrow">Elements</p>
+          <h2>Shadow Editor</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Графический редактор для box-shadow и text-shadow: смещения, blur и spread настраиваются мышью.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → Styles → клик по иконке рядом со значением box-shadow / text-shadow</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
           </div>
-          <div class="callout">Этот слайд можно пропустить без потери сюжета.</div>
-          <aside class="notes">≈ 30 секунд. Показываем только при запасе времени. Дополнительно можно упомянуть Eyedropper anywhere on screen и Network property filters.</aside>
         </section>
 
         <section>
-          <p class="eyebrow">Финал</p>
-          <h2>Выберите три и попробуйте сегодня</h2>
-          <div class="grid grid-3">
-            <div class="card"><h3>Модифицировать</h3><p>designMode, Edit and resend, Request Blocking.</p></div>
-            <div class="card"><h3>Визуально отлаживать</h3><p>Цвет, Shadow Editor, Animations.</p></div>
-            <div class="card"><h3>Наблюдать</h3><p>Live Expressions, Shift-hover, Coverage.</p></div>
-            <div class="card"><h3>Менять окружение</h3><p>Геопозиция, зрение, focus.</p></div>
-            <div class="card"><h3>Измерять</h3><p>Frame stats, CSS Overview, CPU calibration.</p></div>
-            <div class="card"><h3>Сохранять результат</h3><p>Screenshots, Changes, Snippets.</p></div>
+          <p class="eyebrow">Elements</p>
+          <h2>Easing Editor</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Визуальная правка кривой анимации: перетаскиваем точки, выбираем пресеты, смотрим preview.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → Styles → клик по иконке у animation-timing-function</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
           </div>
-          <p class="big">DevTools становится полезнее, когда знаешь не только панели,<br /><span class="accent"><strong>но и маленькие сценарии внутри них.</strong></span></p>
-          <aside class="notes">≈ 30 секунд. Завершаем призывом выбрать три приёма и применить в текущем проекте. Дальше — вопросы, если это предусмотрено регламентом.</aside>
+        </section>
+
+        <section>
+          <p class="eyebrow">Elements</p>
+          <h2>Скриншот узла</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Скриншот ровно выбранного элемента — карточки, кнопки или целого компонента.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → ПКМ по узлу → Capture node screenshot</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Elements</p>
+          <h2>Emulate a focused page</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Страница считает себя в фокусе, когда вы переключаетесь в DevTools, — dropdown и tooltip не закрываются.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → :hov → Emulate a focused page</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Console</p>
+          <h2>designMode</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Страница становится редактируемой как документ — текст меняется прямо на странице, без поиска узла в Elements.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Console → document.designMode = 'on' (вернуть: 'off')</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Console</p>
+          <h2>Live Expressions</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Выражение закрепляется в Console и обновляется автоматически — примерно каждые 250 мс.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Console → иконка «глаз» → Create Live Expression</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Console</p>
+          <h2>monitorEvents</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Console выводит выбранные события элемента — без правки исходников и breakpoint'ов.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Console → monitorEvents(элемент, 'click')</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Network</p>
+          <h2>Edit and resend as fetch</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Повторяем запрос из Network с изменениями — готовым fetch() в контексте страницы.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Network → ПКМ по запросу → Edit and resend</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Network</p>
+          <h2>Shift + hover</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Подсвечивает связи запроса: зелёным — инициаторы, красным — зависимости.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Network → навести курсор на запрос с зажатым Shift</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Network</p>
+          <h2>Request Blocking</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Блокируем конкретный ресурс и проверяем, как страница живёт без него.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Network → Show Request Blocking → Add pattern → имя ресурса</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Sources</p>
+          <h2>Conditional breakpoint</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Отладчик останавливается только когда условие истинно — не проходим сотни итераций вручную.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Sources → ПКМ по строке → Add conditional breakpoint → index === 499</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Sources</p>
+          <h2>Snippets</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Храним диагностические скрипты в DevTools и запускаем их одной командой.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Sources → Snippets → New snippet → ⌘/Ctrl + Enter</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Performance</p>
+          <h2>CSS Selector Stats</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Статистика работы селекторов: Elapsed, Match Attempts и slow-path non-matches для Recalculate Style.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Performance → Capture settings → Enable advanced rendering instrumentation → запись</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Performance</p>
+          <h2>Калибровка CPU</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Пресеты low-tier и mid-tier mobile считаются под скорость конкретного компьютера.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Settings → Throttling → Calibrate → Continue, затем Performance → CPU → пресет</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Скриншот всей страницы</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Скриншот всей страницы, а не только видимой части viewport.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Capture full size screenshot</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Changes</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Diff всех CSS-правок, сделанных внутри DevTools, с кнопкой Copy.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Changes</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>CSS Overview</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Снимок стилей страницы: цвета и контраст, шрифты, media queries, неиспользуемые декларации.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show CSS Overview → Capture overview</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Animations</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Замедляем анимации, смотрим покадрово и правим duration, delay и keyframe offsets.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Animations</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Coverage</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Сколько CSS и JavaScript реально использовано: Total Bytes, Unused Bytes и построчная разбивка.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Coverage → Reload → Stop</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Paint flashing</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Области repaint подсвечиваются зелёным прямо на странице.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Rendering → Paint flashing</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Frame rendering stats</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">FPS, успешные / partial / dropped кадры, GPU raster и GPU memory.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Rendering → Frame rendering stats</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Эмуляция зрения</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Смотрим на интерфейс глазами пользователей с нарушениями цветового зрения.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Rendering → Emulate vision deficiencies</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Disable AVIF / WebP</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Отключает AVIF и WebP, чтобы проверить fallback-изображения.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Rendering → Disable AVIF/WebP images</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Геопозиция</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Эмулируем местоположение: готовые города, свои координаты или отсутствие позиции.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Sensors → Geolocation</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Layers</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">3D-представление слоёв документа и Compositing Reasons.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Show Layers</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">—</div>
+            </div>
+          </div>
         </section>
       </div>
     </div>

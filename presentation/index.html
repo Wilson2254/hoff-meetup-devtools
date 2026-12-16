@@ -54,10 +54,11 @@
               <ul>
                 <li>Свитчер цветовых форматов</li>
                 <li>Редактор шрифта</li>
-                <li>Shadow Editor</li>
-                <li>Easing Editor</li>
+                <li>Редактор теней</li>
+                <li>Редактор кривой анимации</li>
                 <li>Скриншот узла</li>
-                <li>Emulate a focused page</li>
+                <li>Фиксация стейта стилей/события элемента</li>
+                <li>Скролл к элементу</li>
               </ul>
             </div>
             <div class="agenda-group">
@@ -65,7 +66,6 @@
               <ul>
                 <li>designMode</li>
                 <li>Live Expressions</li>
-                <li>monitorEvents</li>
               </ul>
             </div>
             <div class="agenda-group">
@@ -104,7 +104,6 @@
                 <li>Скриншот всей страницы</li>
                 <li>Changes</li>
                 <li>CSS Overview</li>
-                <li>Animations</li>
                 <li>Coverage</li>
                 <li>Paint flashing</li>
                 <li>Frame rendering stats</li>
@@ -155,7 +154,7 @@
 
         <section>
           <p class="eyebrow">Elements</p>
-          <h2>Редактор Теней</h2>
+          <h2>Редактор теней</h2>
           <p class="field-label">Что делает</p>
           <p class="feature-desc">Графический редактор для box-shadow и text-shadow: смещения, blur и spread настраиваются мышью.</p>
           <p class="field-label">Как вызвать</p>
@@ -234,6 +233,24 @@
         </section>
 
         <section>
+          <p class="eyebrow">Elements</p>
+          <h2>Скролл к элементу</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Страница сама прокручивается к выбранному узлу — не нужно искать элемент глазами на длинной странице.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Elements → ПКМ по узлу → Scroll into view</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">Inspector → ПКМ по узлу → Scroll Into View</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
           <p class="eyebrow">Console</p>
           <h2>designMode</h2>
           <p class="field-label">Что делает</p>
@@ -261,24 +278,6 @@
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
               <div class="path">Console → иконка «глаз» → Create Live Expression</div>
-            </div>
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <p class="eyebrow">Console</p>
-          <h2>monitorEvents</h2>
-          <p class="field-label">Что делает</p>
-          <p class="feature-desc">Console выводит выбранные события элемента — без правки исходников и breakpoint'ов.</p>
-          <p class="field-label">Как вызвать</p>
-          <div class="paths">
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Console → monitorEvents(элемент, 'click')</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -459,24 +458,6 @@
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
               <div class="path">Command Menu → Show CSS Overview → Capture overview</div>
-            </div>
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
-            </div>
-          </div>
-        </section>
-
-        <section>
-          <p class="eyebrow">Command Menu</p>
-          <h2>Animations</h2>
-          <p class="field-label">Что делает</p>
-          <p class="feature-desc">Замедляем анимации, смотрим покадрово и правим duration, delay и keyframe offsets.</p>
-          <p class="field-label">Как вызвать</p>
-          <div class="paths">
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Animations</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />

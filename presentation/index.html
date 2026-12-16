@@ -121,7 +121,7 @@
           <p class="eyebrow">Elements</p>
           <h2>Свитчер цветовых форматов</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Возможность менять представления значения цвета — HEX, rgb, hsl, oklch и другие — прямо в панели Styles. Никакие конвертеры не нужны</p>
+          <p class="feature-desc">Возможность менять представления значения цвета — HEX, rgb, hsl, oklch и другие — прямо в панели Styles. Никакие конвертеры не нужны.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
@@ -139,23 +139,23 @@
           <p class="eyebrow">Elements</p>
           <h2>Редактор шрифта</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">font-family, размер, вес и межстрочный интервал меняются прямо на элементе, без правки текста правил.</p>
+          <p class="feature-desc">font-family, размер, вес и межстрочный интервал меняются прямо на элементе, не трогая стили в коде.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Elements → Styles → клик по значению font-family, font-size, weight или line-height</div>
+              <div class="path">Elements → Styles → Клик на букву "А" в стилях. Функционал удален 05.2026. В предыдущих версиях скрыто за флагом Experiments</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Inspector → Fonts. Изменение свойства font-family недоступно</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Elements</p>
-          <h2>Shadow Editor</h2>
+          <h2>Редактор Теней</h2>
           <p class="field-label">Что делает</p>
           <p class="feature-desc">Графический редактор для box-shadow и text-shadow: смещения, blur и spread настраиваются мышью.</p>
           <p class="field-label">Как вызвать</p>
@@ -166,25 +166,25 @@
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Пока отсутствует, но в bugzilla есть тикет для разрабов Мозилы на добавление</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Elements</p>
-          <h2>Easing Editor</h2>
+          <h2>Редактор кривой анимации</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Визуальная правка кривой анимации: перетаскиваем точки, выбираем пресеты, смотрим preview.</p>
+          <p class="feature-desc">Визуальная правка кривой анимации: перетаскиваем точки, смотрим превью.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Elements → Styles → клик по иконке у animation-timing-function</div>
+              <div class="path">Elements → Styles → клик по иконке у animation-timing-function или же отдельная вкладка Анимации</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Также пока недоступно</div>
             </div>
           </div>
         </section>
@@ -202,25 +202,33 @@
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Inspector → ПКМ по узлу → Screenshot Node</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Elements</p>
-          <h2>Emulate a focused page</h2>
+          <h2>Фиксация стейта стилей/события <br> элемента</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Страница считает себя в фокусе, когда вы переключаетесь в DevTools, — dropdown и tooltip не закрываются.</p>
+          <p class="feature-desc">Указание для элемента стейта чтобы увидеть стили под нужный сценарий</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Elements → :hov → Emulate a focused page</div>
+              <div class="path">Стили: Elements → Styles → :hov</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Событие: Elements → ПКМ по узлу → Break on → Нужная модификация узла</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Стили: Inspector → Rules → :hov</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">Событие: Inspector → ПКМ по узлу → Break on… → Нужная модификация узла</div>
             </div>
           </div>
         </section>

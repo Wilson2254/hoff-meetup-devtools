@@ -263,7 +263,7 @@
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Console → document.designMode = 'on' (вернуть: 'off')</div>
             </div>
           </div>
         </section>
@@ -272,7 +272,7 @@
           <p class="eyebrow">Console</p>
           <h2>Live Expressions</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Выражение закрепляется в Console и обновляется автоматически — примерно каждые 250 мс.</p>
+          <p class="feature-desc">JS-выражение, позволяющее отслеживать результат вычислений с периодическим пересчётом (~250 мс), по принципу watcher/polling</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
@@ -281,32 +281,35 @@
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Отсутствует (только расширения)</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Network</p>
-          <h2>Edit and resend as fetch</h2>
+          <h2>Перезапись ответа и <br> переотправка запроса</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Повторяем запрос из Network с изменениями — готовым fetch() в контексте страницы.</p>
+          <p class="feature-desc">Возможность сделать рефетч, не обновляя страницу, или перезаписать ответ для моков</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Network → ПКМ по запросу → Edit and resend</div>
+              <div class="path">Network → ПКМ по запросу → Resend или Edit and resend</div>
+              <div class="path">Network → ПКМ по запросу → Override content -> Выбор папки где будет находиться перезапись</div>
             </div>
             <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Chrome" />
+              <div class="path">Network → ПКМ по запросу → Resend или Edit and resend</div>
+              <div class="path">Network → ПКМ по запросу → Set Network Override -> Выбор папки где будет находиться перезапись</div>
+
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Network</p>
-          <h2>Shift + hover</h2>
+          <h2>Инициатор запроса (shift + hover)</h2>
           <p class="field-label">Что делает</p>
           <p class="feature-desc">Подсвечивает связи запроса: зелёным — инициаторы, красным — зависимости.</p>
           <p class="field-label">Как вызвать</p>
@@ -317,21 +320,21 @@
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Отсутствует. Только через Stack trace</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Network</p>
-          <h2>Request Blocking</h2>
+          <h2>Блок и Троттлинг запроса</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Блокируем конкретный ресурс и проверяем, как страница живёт без него.</p>
+          <p class="feature-desc">Блокируем или замедляем конкретный ресурс и проверяем, как страница живёт без него.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Network → Show Request Blocking → Add pattern → имя ресурса</div>
+              <div class="path">Network → ПКМ по запросу → Block Request</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />

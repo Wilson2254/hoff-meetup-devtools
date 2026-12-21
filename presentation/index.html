@@ -334,29 +334,37 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Network → ПКМ по запросу → Block Request</div>
+              <div class="path">Network → ПКМ по запросу → Block Request (УРЛ или Домен)</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Network → ПКМ по запросу → Throttle Request (УРЛ или Домен)</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Network → ПКМ по запросу → Block ULR</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">Network → Выбрать запрос → Перейти на подвкладку "No Throttling"</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Sources</p>
-          <h2>Conditional breakpoint</h2>
+          <h2>Conditional breakpoint и logpoint</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Отладчик останавливается только когда условие истинно — не проходим сотни итераций вручную.</p>
+          <p class="feature-desc">Условная точка останова срабатывает только при выполнении условия, а logpoint выводит значения в консоль без остановки выполнения кода.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Sources → ПКМ по строке → Add conditional breakpoint → index === 499</div>
+              <div class="path">Sources → ПКМ по строке → Add conditional breakpoint / Add logpoint</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Debugger → ПКМ по номеру строки → Add condition / Add log</div>
             </div>
           </div>
         </section>
@@ -370,29 +378,29 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Sources → Snippets → New snippet → ⌘/Ctrl + Enter</div>
+              <div class="path">Sources → Подвкладка Snippets. Хранится в браузере</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Console → Editor Mode (Cmd + B), сохранить (Cmd + S), открыть файл (Cmd + O). Не хранится в браузере</div>
             </div>
           </div>
         </section>
 
         <section>
           <p class="eyebrow">Performance</p>
-          <h2>CSS Selector Stats</h2>
+          <h2>Локальные WebVitals метрики</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Статистика работы селекторов: Elapsed, Match Attempts и slow-path non-matches для Recalculate Style.</p>
+          <p class="feature-desc">Возможность в моменте отслеживать часть метрик WebVitals</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Performance → Capture settings → Enable advanced rendering instrumentation → запись</div>
+              <div class="path">Performance → Блок Local metrics</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Такой блок отсутствует. Но есть расширения</div>
             </div>
           </div>
         </section>
@@ -401,16 +409,16 @@
           <p class="eyebrow">Performance</p>
           <h2>Калибровка CPU</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Пресеты low-tier и mid-tier mobile считаются под скорость конкретного компьютера.</p>
+          <p class="feature-desc">Автоматически подбирает коэффициенты замедления CPU под производительность компьютера, позволяя эмулировать слабые и средние мобильные устройства.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Settings → Throttling → Calibrate → Continue, затем Performance → CPU → пресет</div>
+              <div class="path">Settings → Throttling → Calibrate → Continue, затем Performance → CPU → Low-tier / Mid-tier Mobile</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Прямого аналога нет</div>
             </div>
           </div>
         </section>

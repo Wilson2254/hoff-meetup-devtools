@@ -18,7 +18,7 @@
         <section>
           <div class="centered">
             <div class="title-mark">&lt;/&gt;</div>
-            <p class="eyebrow">Потеряйко Саша. К6/К4</p>
+            <p class="eyebrow">Потеряйко Саша. Ломаю кнопки в К6/К4</p>
             <h1>Browser DevTools:<br /><span class="accent">полезные фишки</span></h1>
             <p class="subtitle">Интересные фичи при отладке, <br> которые могли остаться без внимания</p>
             <div class="tags">
@@ -26,9 +26,7 @@
               <span class="tag">Console</span>
               <span class="tag">Network</span>
               <span class="tag">Sources</span>
-              <span class="tag">Application</span>
               <span class="tag">Performance</span>
-              <span class="tag">Memory</span>
               <span class="tag">Command Menu</span>
             </div>
           </div>
@@ -49,6 +47,21 @@
           <p class="eyebrow">Browser DevTools</p>
           <h2>Список фичей</h2>
           <div class="agenda">
+            <div class="agenda-group span-2">
+              <h3>Command Menu</h3>
+              <ul class="cols-2">
+                <li>Скриншот всей страницы</li>
+                <li>Changes</li>
+                <li>CSS Overview</li>
+                <li>Coverage</li>
+                <li>Paint flashing</li>
+                <li>Frame rendering stats</li>
+                <li>Эмуляция зрения</li>
+                <li>Disable AVIF / WebP</li>
+                <li>Геопозиция</li>
+                <li>Layers</li>
+              </ul>
+            </div>
             <div class="agenda-group">
               <h3>Elements</h3>
               <ul>
@@ -84,33 +97,10 @@
               </ul>
             </div>
             <div class="agenda-group">
-              <h3>Application</h3>
-              <p class="agenda-empty">—</p>
-            </div>
-            <div class="agenda-group">
               <h3>Performance</h3>
               <ul>
                 <li>CSS Selector Stats</li>
                 <li>Калибровка CPU</li>
-              </ul>
-            </div>
-            <div class="agenda-group">
-              <h3>Memory</h3>
-              <p class="agenda-empty">—</p>
-            </div>
-            <div class="agenda-group span-2">
-              <h3>Command Menu</h3>
-              <ul class="cols-2">
-                <li>Скриншот всей страницы</li>
-                <li>Changes</li>
-                <li>CSS Overview</li>
-                <li>Coverage</li>
-                <li>Paint flashing</li>
-                <li>Frame rendering stats</li>
-                <li>Эмуляция зрения</li>
-                <li>Disable AVIF / WebP</li>
-                <li>Геопозиция</li>
-                <li>Layers</li>
               </ul>
             </div>
           </div>
@@ -427,12 +417,12 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Скриншот всей страницы</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Скриншот всей страницы, а не только видимой части viewport.</p>
+          <p class="feature-desc">Можно делать скриншот всей страницы, а не только видимой части viewport.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Capture full size screenshot</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -443,14 +433,14 @@
 
         <section>
           <p class="eyebrow">Command Menu</p>
-          <h2>Changes</h2>
+          <h2>Измененные стили</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Diff всех CSS-правок, сделанных внутри DevTools, с кнопкой Copy.</p>
+          <p class="feature-desc">Показывает diff всех CSS-правок, сделанных внутри тулзов, с возможностью скопировать.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Changes</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -463,12 +453,12 @@
           <p class="eyebrow">Command Menu</p>
           <h2>CSS Overview</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Снимок стилей страницы: цвета и контраст, шрифты, media queries, неиспользуемые декларации.</p>
+          <p class="feature-desc">Снимок дизайн системы страницы: цвета, шрифты, media queries и прочее.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show CSS Overview → Capture overview</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -481,12 +471,12 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Coverage</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Сколько CSS и JavaScript реально использовано: Total Bytes, Unused Bytes и построчная разбивка.</p>
+          <p class="feature-desc">Просмотр неиспользуемого CSS и JavaScript. Требуется интерактивное взаимодействие с интерфейсом.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Coverage → Reload → Stop</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -499,12 +489,12 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Paint flashing</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Области repaint подсвечиваются зелёным прямо на странице.</p>
+          <p class="feature-desc">Подсветка области которая попадает в фазу перерисовки (repaint).</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Rendering → Paint flashing</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -515,14 +505,14 @@
 
         <section>
           <p class="eyebrow">Command Menu</p>
-          <h2>Frame rendering stats</h2>
+          <h2>Виджет фреймрейта</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">FPS, успешные / partial / dropped кадры, GPU raster и GPU memory.</p>
+          <p class="feature-desc">Небольшой виджет, показывающий инфу по потреблению ГПУ, фреймрейт и просадкам кадров.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Rendering → Frame rendering stats</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -535,12 +525,12 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Эмуляция зрения</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Смотрим на интерфейс глазами пользователей с нарушениями цветового зрения.</p>
+          <p class="feature-desc">Просмотр интерфейса глазами пользователей с нарушениями цветового зрения.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Rendering → Emulate vision deficiencies</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -551,14 +541,14 @@
 
         <section>
           <p class="eyebrow">Command Menu</p>
-          <h2>Disable AVIF / WebP</h2>
+          <h2>Disable AVIF / WebP / JPEG</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Отключает AVIF и WebP, чтобы проверить fallback-изображения.</p>
+          <p class="feature-desc">Отключает некоторые форматы изображения для проверки фоллбэка.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Rendering → Disable AVIF/WebP images</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -576,7 +566,7 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Sensors → Geolocation</div>
+              <div class="path">-</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
@@ -585,23 +575,9 @@
           </div>
         </section>
 
-        <section>
-          <p class="eyebrow">Command Menu</p>
-          <h2>Layers</h2>
-          <p class="field-label">Что делает</p>
-          <p class="feature-desc">3D-представление слоёв документа и Compositing Reasons.</p>
-          <p class="field-label">Как вызвать</p>
-          <div class="paths">
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">Command Menu → Show Layers</div>
-            </div>
-            <div class="path-row">
-              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
-            </div>
-          </div>
-        </section>
+
+        // TODO: добавить слайд по E2E Recoder записи
+        // TODO: добавить бонусный 1-2 слайда с дебаггингом приложения на физическом устройстве
       </div>
     </div>
 

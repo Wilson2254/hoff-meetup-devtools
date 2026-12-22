@@ -51,15 +51,15 @@
               <h3>Command Menu</h3>
               <ul class="cols-2">
                 <li>Скриншот всей страницы</li>
-                <li>Changes</li>
+                <li>Измененные стили</li>
                 <li>CSS Overview</li>
                 <li>Coverage</li>
                 <li>Paint flashing</li>
-                <li>Frame rendering stats</li>
+                <li>Виджет фреймрейта</li>
                 <li>Эмуляция зрения</li>
-                <li>Disable AVIF / WebP</li>
+                <li>Disable AVIF / WebP / JPEG</li>
                 <li>Геопозиция</li>
-                <li>Layers</li>
+                <li>Recorder</li>
               </ul>
             </div>
             <div class="agenda-group">
@@ -84,23 +84,29 @@
             <div class="agenda-group">
               <h3>Network</h3>
               <ul>
-                <li>Edit and resend as fetch</li>
-                <li>Shift + hover</li>
-                <li>Request Blocking</li>
+                <li>Перезапись ответа и переотправка запроса</li>
+                <li>Инициатор запроса (shift + hover)</li>
+                <li>Блок и Троттлинг запроса</li>
               </ul>
             </div>
             <div class="agenda-group">
               <h3>Sources</h3>
               <ul>
-                <li>Conditional breakpoint</li>
+                <li>Conditional breakpoint и logpoint</li>
                 <li>Snippets</li>
               </ul>
             </div>
             <div class="agenda-group">
               <h3>Performance</h3>
               <ul>
-                <li>CSS Selector Stats</li>
+                <li>Локальные WebVitals метрики</li>
                 <li>Калибровка CPU</li>
+              </ul>
+            </div>
+            <div class="agenda-group">
+              <h3>На устройстве</h3>
+              <ul>
+                <li>Отладка на физическом устройстве</li>
               </ul>
             </div>
           </div>
@@ -422,11 +428,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Cmd + Shift + P → Capture full size screenshot</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Cmd + Shift + S → Save full page</div>
             </div>
           </div>
         </section>
@@ -435,16 +441,16 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Измененные стили</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Показывает diff всех CSS-правок, сделанных внутри тулзов, с возможностью скопировать.</p>
+          <p class="feature-desc">Показывает diff всех CSS-правок, сделанных внутри тулзов.</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Cmd + Shift + P → Show Changes</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Inspector → Changes (правая панель)</div>
             </div>
           </div>
         </section>
@@ -458,11 +464,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Cmd + Shift + P → CSS Overview → Capture overview</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Отсутствует</div>
             </div>
           </div>
         </section>
@@ -476,11 +482,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Cmd + Shift + P → Coverage → Reload → Stop</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Отсутствует (только расширения)</div>
             </div>
           </div>
         </section>
@@ -489,16 +495,16 @@
           <p class="eyebrow">Command Menu</p>
           <h2>Paint flashing</h2>
           <p class="field-label">Что делает</p>
-          <p class="feature-desc">Подсветка области которая попадает в фазу перерисовки (repaint).</p>
+          <p class="feature-desc">Подсветка области, которая попадает в фазу перерисовки (repaint).</p>
           <p class="field-label">Как вызвать</p>
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Command Menu → Rendering → Paint flashing</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Отсутствует — удалено в FF 96</div>
             </div>
           </div>
         </section>
@@ -512,11 +518,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Command Menu → Rendering → Frame rendering stats</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">В рилтайме нет такого функционала.</div>
             </div>
           </div>
         </section>
@@ -530,11 +536,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Command Menu → Rendering → Emulate vision deficiencies</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">DevTools → Accessibility → Simulate → Deuteranopia</div>
             </div>
           </div>
         </section>
@@ -548,11 +554,11 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Command Menu → Rendering → Disable AVIF/WebP image format</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Через about:config (image.avif.enabled / image.webp.enabled → false)</div>
             </div>
           </div>
         </section>
@@ -566,18 +572,51 @@
           <div class="paths">
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
-              <div class="path">-</div>
+              <div class="path">Command Menu → Sensors → Geolocation</div>
             </div>
             <div class="path-row">
               <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
-              <div class="path">—</div>
+              <div class="path">Через about:config (geo.provider.testing)</div>
             </div>
           </div>
         </section>
 
 
-        // TODO: добавить слайд по E2E Recoder записи
-        // TODO: добавить бонусный 1-2 слайда с дебаггингом приложения на физическом устройстве
+        <section>
+          <p class="eyebrow">Command Menu</p>
+          <h2>Recorder</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Записывает действия пользователя в сценарий: можно воспроизвести и экспортировать.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">Command Menu → Recorder → Record</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">Отсутствует (Selenium IDE / расширения)</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <p class="eyebrow">На устройстве</p>
+          <h2>Отладка на физическом устройстве</h2>
+          <p class="field-label">Что делает</p>
+          <p class="feature-desc">Полноценные DevTools для вкладки, открытой на телефоне.</p>
+          <p class="field-label">Как вызвать</p>
+          <div class="paths">
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/chrome.webp" alt="Chrome" />
+              <div class="path">chrome://inspect → подключение телефона по USB или WIFI</div>
+            </div>
+            <div class="path-row">
+              <img class="path-icon" src="/presentation/assets/mozila.webp" alt="Firefox" />
+              <div class="path">about:debugging → подключение телефона по USB или WIFI</div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
 

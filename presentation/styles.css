@@ -326,3 +326,9 @@ body,
     padding: 30px 40px;
   }
 }
+
+.about-list {
+  a {
+    color: #fff;
+  }
+}
